@@ -1,0 +1,29 @@
+# Node and package managers (if you ever add tooling)
+node_modules/
+dist/
+build/
+.env
+.env.local
+.env.*.local
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# IDE/editor configs
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Service worker cache (just in case)
+workbox-config.js
+
+# macOS generated files
+*.swp
+
+# Optional: ZIP archives
+*.zip

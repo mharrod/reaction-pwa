@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Trainer</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#000000"/>
+  <link rel="apple-touch-icon" href="icons/icon-192.png"/>
+  <link rel="stylesheet" href="style.css" />
+  <script defer src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('service-worker.js')
+          .then(reg => console.log('SW registered:', reg))
+          .catch(err => console.error('SW registration failed:', err));
+      });
+    }
+  </script>
+</head>
+<body>
+
+  <button id="menuBtn" onclick="toggleSettings()">☰</button>
+  <button id="stopBtn" onclick="stop()">🛑 Stop</button>
+
+  <div id="settings" class="visible">
+    <h2>Settings</h2>
+
+    <div>
+      <label for="modeSelect"><strong>Mode:</strong></label>
+      <select id="modeSelect" onchange="checkMode()">
+        <option value="color">Color Only</option>
+        <option value="number">Number Only</option>
+        <option value="both">Color + Number</option>
+        <option value="word-skills">Color + Word (Skills)</option>
+        <option value="word-commands">Color + Word (Commands)</option>
+        <option value="word-fitness">Color + Word (Fitness)</option>
+        <option value="tabata">Tabata Timer</option>
+        <option value="word-custom">Color + Word (Custom)</option>
+
+      </select>
+    </div>
+
+  <div id="customWordsSettings" style="display: none;">
+    <label><strong>Custom Words:</strong></label><br/>
+    <textarea id="customWordsInput" rows="4" cols="30" placeholder="Jumping Jacks, Push-Ups, Plank"></textarea><br/>
+
+    <label for="savedLists"><strong>Load Saved List:</strong></label>
+    <select id="savedLists" onchange="loadSavedList()">
+      <option value="">-- Select a List --</option>
+    </select>
+
+    <br/>
+
+    <label><strong>Save as:</strong></label>
+    <input type="text" id="listName" placeholder="e.g. Warmup">
+    <button onclick="saveWordList()">💾 Save List</button>
+    <button onclick="deleteSavedList()">🗑️ Delete</button>
+  </div>
+
+    <div id="flashSettings">
+      <div>
+        <strong>Choose Colors:</strong><br/>
+        <span class="color-option"><input type="checkbox" value="red" checked> Red</span>
+        <span class="color-option"><input type="checkbox" value="blue" checked> Blue</span>
+        <span class="color-option"><input type="checkbox" value="green" checked> Green</span>
+        <span class="color-option"><input type="checkbox" value="yellow"> Yellow</span>
+        <span class="color-option"><input type="checkbox" value="purple"> Purple</span>
+        <span class="color-option"><input type="checkbox" value="white"> White</span>
+      </div>
+      <div>
+        <label>Interval (seconds): <input type="number" id="interval" value="2" min="0.5" step="0.1" /></label>
+        <label>Number of Flashes: <input type="number" id="numFlashes" value="10" min="1" /></label>
+        <label><input type="checkbox" id="infiniteMode" onchange="toggleFlashCountInput()"> Infinite Mode</label><br/>
+        <label><input type="checkbox" id="tapToAdvance"> Advance on Tap</label>
+        <label><input type="checkbox" id="voiceToggle" checked> Speak Words Aloud</label>
+        <label><input type="checkbox" id="beepToggle" checked> Beep On</label>
+      </div>
+    </div>
+
+    <div id="tabataSettings" style="display: none;">
+      <label>Work (seconds): <input type="number" id="workTime" value="20" min="1"></label>
+      <label>Rest (seconds): <input type="number" id="restTime" value="10" min="1"></label>
+      <label>Rounds: <input type="number" id="rounds" value="8" min="1"></label>
+    </div>
+
+    
+    <button onclick="start()">Start</button>
+  </div>
+
+  <div id="flash">Ready</div>
+  <div id="timerDisplay" style="display: none;">
+    <div id="timerLabel"></div>
+    <div id="timerCountdown"></div>
+    <div id="timerRound"></div>
+  </div>
+
+</body>
+</html>
